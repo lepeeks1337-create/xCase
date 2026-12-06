@@ -1,0 +1,103 @@
+# Хранение данных. enabled: false - файлы data.yml и blocks.yml
+# После изменения нужен полный перезапуск сервера
+mysql:
+  enabled: false
+  host: "localhost"
+  port: 3306
+  database: "minecraft"
+  user: "xcases"
+  password: ""
+  table-prefix: "xcases_"
+
+# Основные настройки
+settings:
+  menu-title: "<dark_gray>Ваши кейсы"
+
+  # Сообщения: одна строка или список строк. "" - пустая строка, [] - не отправлять
+  win-message:
+    - ""
+    - "<green>Вы получили"
+    - "%reward%"
+    - ""
+  no-space-message:
+    - "<red>Вокруг кейса нет места или он занят."
+
+  # Звук при получении приза
+  win-sound:
+    sound: "minecraft:entity.player.levelup"
+    volume: 1.0
+    pitch: 1.0
+
+  # %keys% - сколько всего кейсов у смотрящего игрока
+  hologram:
+    - "<gradient:#ffd700:#ff8c00><bold>Кейсы"
+    - "<white>Кол-во: <green>%keys%"
+
+# Настройки анимаций. Модули (.jar) кладутся в папку plugins/xCases/animations/
+# Время указано в тиках: 20 тиков = 1 секунда
+animations:
+  crying_obsidian:
+    # Сообщение, когда блоки встали и можно выбирать
+    choose-message:
+      - "<light_purple>Выберите один блок плачущего обсидиана."
+    # Вылет блоков по спирали
+    launch-ticks: 30        # время полёта одного блока
+    launch-interval: 3      # пауза между вылетами блоков
+    launch-height: 2.5      # высота полёта в блоках
+    launch-turns: 1.0       # сколько кругов делает блок
+    hide-case-block: true   # прятать блок кейса на время анимации
+    pickaxe-angle: 135      # наклон кирки в градусах
+    choose-timeout: 600     # сколько ждать выбора блока
+    fall-ticks: 14          # время падения кирки: меньше - быстрее
+    hit-delay: 28           # от первого удара до поломки обсидиана
+    reveal-delay: 60        # от приза до открытия остальных блоков
+    end-delay: 100          # сколько показывать все предметы
+    # Звуки анимации
+    # launch - вылет блока, place - блок встал, select - игрок выбрал блок
+    # hit - удар кирки, break - обсидиан сломался, reveal - открылись остальные
+    sounds:
+      launch:
+        sound: "minecraft:entity.item.pickup"
+        volume: 1.0
+        pitch: 0.6
+      place:
+        sound: "minecraft:block.stone.place"
+        volume: 1.0
+        pitch: 1.0
+      select:
+        sound: "minecraft:ui.button.click"
+        volume: 1.0
+        pitch: 1.0
+      hit:
+        sound: "minecraft:block.anvil.land"
+        volume: 1.0
+        pitch: 1.0
+      break:
+        sound: "minecraft:block.stone.break"
+        volume: 1.0
+        pitch: 1.0
+      reveal:
+        sound: "minecraft:block.stone.break"
+        volume: 1.0
+        pitch: 1.0
+
+cases:
+  common:
+    name: "<green>Обычный кейс"
+    # crying_obsidian или roulette
+    animation: crying_obsidian
+    # Текстура головы (base64, значение "Value"); пусто - обычная голова
+    head: ""
+    rewards:
+      - name: "<white>Железо x16"
+        icon: IRON_INGOT
+        chance: 60
+        commands: ["minecraft:give %player% iron_ingot 16"]
+      - name: "<aqua>Алмазы x5"
+        icon: DIAMOND
+        chance: 30
+        commands: ["minecraft:give %player% diamond 5"]
+      - name: "<gold>Незеритовый слиток"
+        icon: NETHERITE_INGOT
+        chance: 10
+        commands: ["minecraft:give %player% netherite_ingot 1"]

@@ -1,0 +1,19 @@
+name: xCases
+version: '2.5.0'
+main: me.xcases.XCases
+api-version: '1.21'
+softdepend:
+  - BLib
+  - VirtualEntityApi
+libraries:
+  - com.mysql:mysql-connector-j:9.1.0
+commands:
+  case:
+    description: Управление кейсами
+    usage: "/case set | remove | key <ник> <кейс> [кол-во] | reload"
+    permission: xcases.admin
+permissions:
+  xcases.admin:
+    default: op
+  xcases.open:
+    default: true
